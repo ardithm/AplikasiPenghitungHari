@@ -7,13 +7,82 @@
  *
  * @author Ardii
  */
+
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Calendar;
+import javax.swing.JSpinner;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+
+
+
 public class FrmPenghitungHari extends javax.swing.JFrame {
 
-    /**
-     * Creates new form FrmPenghitungHari
-     */
+    private boolean sudahPernahHitung = false;
+    
     public FrmPenghitungHari() {
+        try {
+            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+       
+        
+        
         initComponents();
+        
+        cbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        }));
+
+        
+        // Hilangkan format ribuan (koma) pada spinner tahun
+        JSpinner.NumberEditor editor = new JSpinner.NumberEditor(spTahun, "#");
+        spTahun.setEditor(editor);
+        
+        // Set default tahun & bulan ke waktu saat ini
+        int tahunSekarang = LocalDate.now().getYear();
+        spTahun.setValue(tahunSekarang);
+        cbBulan.setSelectedIndex(LocalDate.now().getMonthValue() - 1);
+        kalender.setCalendar(Calendar.getInstance());
+
+        // txtHasil masih kosong dulu
+        txtHasil.setText("");
+
+        // Listener: ubah bulan
+        cbBulan.addActionListener(e -> {
+            if (sudahPernahHitung) {
+                sinkronKalender();
+                hitungHari();
+            } else {
+                sinkronKalender();
+            }
+        });
+
+        // Listener: ubah tahun
+        spTahun.addChangeListener(e -> {
+            if (sudahPernahHitung) {
+                sinkronKalender();
+                hitungHari();
+            } else {
+                sinkronKalender();
+            }
+        });
+
+        // Listener: ubah kalender
+        kalender.addPropertyChangeListener(evt -> {
+            if ("calendar".equals(evt.getPropertyName())) {
+                Calendar c = kalender.getCalendar();
+                cbBulan.setSelectedIndex(c.get(Calendar.MONTH));
+                spTahun.setValue(c.get(Calendar.YEAR));
+                if (sudahPernahHitung) {
+                    hitungHari();
+                }
+            }
+        });
+
     }
 
     /**
@@ -25,22 +94,269 @@ public class FrmPenghitungHari extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        cbBulan = new javax.swing.JComboBox<>();
+        spTahun = new javax.swing.JSpinner();
+        btnHitung = new javax.swing.JButton();
+        btnReset = new javax.swing.JButton();
+        btnSelisih = new javax.swing.JButton();
+        btnKeluar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtHasil = new javax.swing.JTextArea();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        lblHasilSelisih = new javax.swing.JLabel();
+        kalender = new com.toedter.calendar.JCalendar();
+        dcTanggal1 = new com.toedter.calendar.JDateChooser();
+        dcTanggal2 = new com.toedter.calendar.JDateChooser();
+        jLabel6 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "APLIKASI PENGHITUNG HARI", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18))); // NOI18N
+
+        jLabel1.setText("Pilih Bulan                :");
+
+        jLabel2.setText("Masukkan Tahun      :");
+
+        spTahun.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spTahunStateChanged(evt);
+            }
+        });
+
+        btnHitung.setText("Hitung Hari");
+        btnHitung.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungActionPerformed(evt);
+            }
+        });
+
+        btnReset.setText("Reset");
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
+            }
+        });
+
+        btnSelisih.setText("Selisih Hari");
+        btnSelisih.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSelisihActionPerformed(evt);
+            }
+        });
+
+        btnKeluar.setText("Keluar");
+        btnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKeluarActionPerformed(evt);
+            }
+        });
+
+        txtHasil.setEditable(false);
+        txtHasil.setColumns(20);
+        txtHasil.setRows(5);
+        jScrollPane1.setViewportView(txtHasil);
+
+        jLabel3.setText("Hasil          :");
+
+        jLabel4.setText("Hitung Selisih Hari");
+
+        lblHasilSelisih.setText("oo");
+
+        jLabel6.setText("Hasil :");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel2))
+                                .addGap(35, 35, 35)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(spTahun)
+                                    .addComponent(cbBulan, 0, 134, Short.MAX_VALUE)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnHitung)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnReset))
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnSelisih)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(dcTanggal1, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(dcTanggal2, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(64, 64, 64)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel6)
+                                    .addComponent(lblHasilSelisih, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(kalender, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnKeluar))))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 556, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 25, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(cbBulan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(spTahun, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2))
+                        .addGap(32, 32, 32)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnReset)
+                            .addComponent(btnHitung))
+                        .addGap(34, 34, 34)
+                        .addComponent(jLabel3))
+                    .addComponent(kalender, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(62, 62, 62)
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblHasilSelisih)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnKeluar)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(dcTanggal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(24, 24, 24)
+                                .addComponent(btnSelisih))
+                            .addComponent(dcTanggal2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(22, 22, 22))))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(60, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
+        sudahPernahHitung = true;
+        hitungHari();
+    }//GEN-LAST:event_btnHitungActionPerformed
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        int tahunSekarang = LocalDate.now().getYear();
+        spTahun.setValue(tahunSekarang);
+        cbBulan.setSelectedIndex(LocalDate.now().getMonthValue() - 1);
+        kalender.setCalendar(Calendar.getInstance());
+        txtHasil.setText("");
+
+        // Reset bagian selisih hari
+        dcTanggal1.setDate(null);
+        dcTanggal2.setDate(null);
+        lblHasilSelisih.setText("");
+
+        // Nonaktifkan perhitungan otomatis lagi sampai tombol hitung ditekan
+        sudahPernahHitung = false;
+    }//GEN-LAST:event_btnResetActionPerformed
+
+    private void btnSelisihActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelisihActionPerformed
+        java.util.Date tgl1 = dcTanggal1.getDate();
+        java.util.Date tgl2 = dcTanggal2.getDate();
+
+        if (tgl1 != null && tgl2 != null) {
+            long diff = Math.abs(tgl2.getTime() - tgl1.getTime());
+            long selisihHari = diff / (1000 * 60 * 60 * 24);
+            lblHasilSelisih.setText("Selisih: " + selisihHari + " hari");
+        } else {
+            lblHasilSelisih.setText("Pilih kedua tanggal terlebih dahulu!");
+        }
+    }//GEN-LAST:event_btnSelisihActionPerformed
+
+    private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnKeluarActionPerformed
+
+    private void spTahunStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spTahunStateChanged
+        spTahun.addChangeListener(e -> {
+            int tahun = (int) spTahun.getValue();
+            int bulan = cbBulan.getSelectedIndex() + 1;
+            java.util.Calendar cal = kalender.getCalendar();
+            cal.set(java.util.Calendar.YEAR, tahun);
+            cal.set(java.util.Calendar.MONTH, bulan - 1);
+            kalender.setCalendar(cal);
+        });
+    }//GEN-LAST:event_spTahunStateChanged
+    
+    private void hitungHari() {
+        int tahun = (int) spTahun.getValue();
+        int bulan = cbBulan.getSelectedIndex() + 1;
+
+        YearMonth ym = YearMonth.of(tahun, bulan);
+        int jumlahHari = ym.lengthOfMonth();
+        LocalDate awal = ym.atDay(1);
+        LocalDate akhir = ym.atEndOfMonth();
+
+        // Cek tahun kabisat
+        boolean kabisat = java.time.Year.isLeap(tahun);
+
+        txtHasil.setText(
+            "Jumlah hari: " + jumlahHari +
+            "\nHari pertama: " + awal.getDayOfWeek() +
+            "\nHari terakhir: " + akhir.getDayOfWeek() +
+            "\nTahun " + tahun + (kabisat ? " adalah tahun kabisat" : " bukan tahun kabisat")
+        );
+    }
+
+    private void sinkronKalender() {
+        int tahun = (int) spTahun.getValue();
+        int bulan = cbBulan.getSelectedIndex();
+
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.YEAR, tahun);
+        cal.set(Calendar.MONTH, bulan);
+        kalender.setCalendar(cal);
+    }    
+
+   
     /**
      * @param args the command line arguments
      */
@@ -67,8 +383,8 @@ public class FrmPenghitungHari extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(FrmPenghitungHari.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
-        /* Create and display the form */
+        
+                /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new FrmPenghitungHari().setVisible(true);
@@ -77,5 +393,23 @@ public class FrmPenghitungHari extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnHitung;
+    private javax.swing.JButton btnKeluar;
+    private javax.swing.JButton btnReset;
+    private javax.swing.JButton btnSelisih;
+    private javax.swing.JComboBox<String> cbBulan;
+    private com.toedter.calendar.JDateChooser dcTanggal1;
+    private com.toedter.calendar.JDateChooser dcTanggal2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private com.toedter.calendar.JCalendar kalender;
+    private javax.swing.JLabel lblHasilSelisih;
+    private javax.swing.JSpinner spTahun;
+    private javax.swing.JTextArea txtHasil;
     // End of variables declaration//GEN-END:variables
 }
